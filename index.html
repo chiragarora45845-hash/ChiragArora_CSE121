@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sunrise Academy — Excellence in Education</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       DESIGN SYSTEM — DEEP NAVY + AMBER GOLD
+       ============================================= */
+    :root {
+      --navy:        #0d1f3c;
+      --navy-mid:    #162847;
+      --navy-light:  #1e3a5f;
+      --amber:       #f5a623;
+      --amber-dark:  #d4891a;
+      --amber-glow:  rgba(245,166,35,0.15);
+      --sky:         #4a90d9;
+      --cream:       #fdfaf5;
+      --off-white:   #f7f4ef;
+      --white:       #ffffff;
+      --charcoal:    #1c2b3a;
+      --slate:       #5a6a7a;
+      --border:      #e8e2d8;
+      --shadow-sm:   0 2px 10px rgba(13,31,60,0.08);
+      --shadow-md:   0 8px 32px rgba(13,31,60,0.13);
+      --shadow-lg:   0 20px 60px rgba(13,31,60,0.18);
+      --radius:      12px;
+      --radius-lg:   20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.68;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       HEADER & STICKY NAV
+       ============================================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0;
+      height: 68px;
+    }
+
+    /* Logo */
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-emblem {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 14px rgba(245,166,35,0.4);
+      flex-shrink: 0;
+    }
+    .logo-words { line-height: 1.15; }
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem;
+      color: var(--white);
+      font-weight: 700;
+      display: block;
+    }
+    .logo-tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+      letter-spacing: 0.2px;
+    }
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-cta {
+      background: var(--amber);
+      color: var(--navy) !important;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      padding: 8px 18px !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover {
+      background: #ffc142 !important;
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
+    .menu-toggle {
+      display: none;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* =============================================
+       HERO SECTION
+       ============================================= */
+    #home {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 50%, #1a3a6e 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border: none;
+    }
+
+    /* Geometric background decoration */
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-bg-circle.c1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(74,144,217,0.12) 0%, transparent 70%);
+      top: -200px; right: -150px;
+    }
+    .hero-bg-circle.c2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+      bottom: -100px; left: 5%;
+    }
+    .hero-bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 60px;
+      align-items: center;
+      padding: 90px 28px 80px;
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Pill badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245,166,35,0.15);
+      border: 1px solid rgba(245,166,35,0.35);
+      border-radius: 20px;
+      padding: 5px 14px 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--amber);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.5; transform:scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.6rem;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .hero-desc {
+      font-size: 1.07rem;
+      color: rgba(255,255,255,0.72);
+      font-weight: 300;
+      max-width: 500px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 28px;
+      font-size: 0.97rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 18px rgba(245,166,35,0.35);
+    }
+    .btn-amber:hover {
+      background: #ffc142;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(245,166,35,0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: var(--radius);
+      padding: 12px 28px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Hero info card */
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      color: var(--white);
+    }
+
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-icon-wrap {
+      width: 34px; height: 34px;
+      background: rgba(245,166,35,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .info-row-label {
+      font-size: 0.73rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      font-weight: 500;
+    }
+    .info-row-val {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* =============================================
+       STATS STRIP
+       ============================================= */
+    .stats-strip {
+      background: var(--amber);
+      padding: 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .stat-item {
+      padding: 28px 20px;
+      text-align: center;
+      border-right: 1px solid rgba(13,31,60,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--navy-mid);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       SHARED SECTION STYLES
+       ============================================= */
+    section {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    [id] { scroll-margin-top: 70px; }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 10px;
+    }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      font-size: 1.07rem;
+      color: var(--slate);
+      font-weight: 300;
+      max-width: 580px;
+      margin-bottom: 48px;
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       ABOUT SECTION
+       ============================================= */
+    #about { background: var(--white); }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: 1.03rem;
+      color: var(--slate);
+      margin-bottom: 18px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .about-highlight {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 30px;
+    }
+    .about-highlight-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .about-highlight-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .about-highlight-text strong { color: var(--amber); font-weight: 600; }
+
+    /* Pillars */
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pillar-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.22s, transform 0.22s;
+      cursor: default;
+    }
+    .pillar-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateX(4px);
+    }
+    .pillar-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .pillar-icon.navy { background: var(--navy); }
+    .pillar-icon.amber { background: var(--amber-glow); }
+    .pillar-icon.sky { background: rgba(74,144,217,0.12); }
+    .pillar-icon.rose { background: rgba(220,100,100,0.1); }
+    .pillar-title { font-weight: 700; color: var(--navy); font-size: 0.97rem; margin-bottom: 3px; }
+    .pillar-desc { font-size: 0.87rem; color: var(--slate); line-height: 1.55; }
+
+    /* =============================================
+       COURSES SECTION
+       ============================================= */
+    #courses { background: var(--off-white); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      position: relative;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .course-top {
+      height: 7px;
+      width: 100%;
+    }
+    .course-top.navy-grad  { background: linear-gradient(90deg, var(--navy), var(--sky)); }
+    .course-top.amber-grad { background: linear-gradient(90deg, var(--amber-dark), var(--amber)); }
+    .course-top.rose-grad  { background: linear-gradient(90deg, #c0504a, #e07070); }
+    .course-top.teal-grad  { background: linear-gradient(90deg, #2a8a7a, #4dbfa8); }
+    .course-top.purple-grad{ background: linear-gradient(90deg, #6040a0, #9070cc); }
+    .course-top.green-grad { background: linear-gradient(90deg, #3a7a50, #60b878); }
+
+    .course-body { padding: 26px 24px 28px; }
+    .course-emoji { font-size: 2.1rem; margin-bottom: 14px; display: block; }
+    .course-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .course-desc {
+      font-size: 0.9rem;
+      color: var(--slate);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .course-tag {
+      display: inline-block;
+      background: var(--amber-glow);
+      color: var(--amber-dark);
+      border: 1px solid rgba(212,137,26,0.25);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    /* =============================================
+       TEACHERS / FACULTY SECTION
+       ============================================= */
+    #faculty { background: var(--white); }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .faculty-card {
+      text-align: center;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 34px 24px 28px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+    .faculty-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+    .faculty-avatar {
+      width: 78px; height: 78px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      border: 3px solid var(--white);
+      box-shadow: 0 4px 16px rgba(13,31,60,0.12);
+    }
+    .faculty-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .faculty-subject {
+      font-size: 0.82rem;
+      color: var(--amber-dark);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .faculty-bio {
+      font-size: 0.87rem;
+      color: var(--slate);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+       ============================================= */
+    #contact { background: var(--off-white); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Left info */
+    .contact-info-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .contact-info-lead {
+      font-size: 0.97rem;
+      color: var(--slate);
+      font-weight: 300;
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      background: var(--navy);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      margin-bottom: 3px;
+    }
+    .contact-detail-val {
+      font-size: 0.97rem;
+      color: var(--charcoal);
+      font-weight: 500;
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+      background: var(--navy);
+      border-radius: var(--radius);
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--navy-light), var(--navy));
+      opacity: 0.9;
+    }
+    .map-placeholder-text {
+      position: relative;
+      z-index: 1;
+      color: var(--amber);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* Form */
+    .contact-form-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .contact-form-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .contact-form-box .form-sub {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin-bottom: 26px;
+      font-weight: 300;
+    }
+
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+      letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(13,31,60,0.07);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-error {
+      color: #c0504a;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.4px;
+      margin-top: 4px;
+    }
+    .submit-btn:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13,31,60,0.25);
+    }
+
+    /* Success */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, #f0faf4, #e4f5eb);
+      border: 1px solid #a8d8b8;
+      border-radius: var(--radius);
+      margin-top: 16px;
+    }
+    .success-msg.show { display: block; }
+    .success-msg .s-icon { font-size: 2.5rem; margin-bottom: 10px; }
+    .success-msg h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #2a6040;
+      margin-bottom: 6px;
+    }
+    .success-msg p { font-size: 0.9rem; color: #4a7060; }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.65);
+      padding: 56px 0 0;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 44px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 240px;
+      margin-bottom: 20px;
+    }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.16); }
+
+    .footer-col h4 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.58);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .footer-bottom a { color: var(--amber); text-decoration: none; }
+
+    /* =============================================
+       FLOATING ACTION + TOAST
+       ============================================= */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--amber);
+      color: var(--navy);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(245,166,35,0.45);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 998;
+    }
+    .scroll-top.visible { opacity: 1; transform: translateY(0); }
+    .scroll-top:hover { background: #ffc142; }
+
+    .toast {
+      position: fixed;
+      bottom: 84px; right: 28px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--amber);
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 9999;
+      max-width: 290px;
+    }
+    .toast.show { transform: translateX(0); }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-title { font-size: 2.8rem; }
+      .about-layout { grid-template-columns: 1fr; gap: 36px; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .faculty-grid { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 68px; left: 0; right: 0;
+        background: var(--navy-mid);
+        border-top: 1px solid rgba(255,255,255,0.1);
+        padding: 12px 16px 18px;
+        z-index: 999;
+        gap: 4px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      nav { position: relative; }
+      .hero-title { font-size: 2.1rem; }
+      h2.section-title { font-size: 2rem; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .faculty-grid { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; padding: 20px; }
+    }
+
+    /* =============================================
+       ENTRANCE ANIMATIONS
+       ============================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-text > * { animation: fadeUp 0.65s ease both; }
+    .hero-text > *:nth-child(1) { animation-delay: 0.08s; }
+    .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-text > *:nth-child(3) { animation-delay: 0.32s; }
+    .hero-text > *:nth-child(4) { animation-delay: 0.44s; }
+    .hero-card { animation: fadeUp 0.65s 0.55s ease both; }
+    .stats-strip .stat-item {
+      animation: fadeUp 0.5s ease both;
+    }
+    .stats-strip .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stats-strip .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stats-strip .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stats-strip .stat-item:nth-child(4) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       HEADER
+       ============================================= -->
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo-group" href="#home">
+          <div class="logo-emblem">🎓</div>
+          <div class="logo-words">
+            <span class="logo-name">Sunrise Academy</span>
+            <span class="logo-tag">Excellence in Education</span>
+          </div>
+        </a>
+
+        <button class="menu-toggle" id="menuBtn" aria-label="Toggle Navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home"    class="nav-link">Home</a></li>
+          <li><a href="#about"   class="nav-link">About</a></li>
+          <li><a href="#courses" class="nav-link">Courses</a></li>
+          <li><a href="#faculty" class="nav-link">Faculty</a></li>
+          <li><a href="#contact" class="nav-link nav-cta">Enquire Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =============================================
+       HERO / HOME
+       ============================================= -->
+  <section id="home">
+    <div class="hero-bg-dots"></div>
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Admissions Open for 2025–26
+        </div>
+        <h1 class="hero-title">
+          Shaping Minds,<br>
+          <em>Building Futures</em>
+        </h1>
+        <p class="hero-desc">
+          At Sunrise Academy, we believe every child deserves a world-class education. Our holistic approach blends academic rigour, creative exploration, and character development.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-amber">Apply for Admission</a>
+          <a href="#about"   class="btn-ghost">Discover More</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-title">📋 Quick Info</div>
+
+        <div class="info-row">
+          <div class="info-icon-wrap">🏫</div>
+          <div>
+            <div class="info-row-label">Grades Offered</div>
+            <div class="info-row-val">Nursery – Grade 12 (CBSE)</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-wrap">🕗</div>
+          <div>
+            <div class="info-row-label">School Timings</div>
+            <div class="info-row-val">8:00 AM – 2:30 PM</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-wrap">📞</div>
+          <div>
+            <div class="info-row-label">Helpline</div>
+            <div class="info-row-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-wrap">📍</div>
+          <div>
+            <div class="info-row-label">Location</div>
+            <div class="info-row-val">Sector 21, Chandigarh, Punjab</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon-wrap">🏆</div>
+          <div>
+            <div class="info-row-label">Affiliation</div>
+            <div class="info-row-val">CBSE (School No. 1630289)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       STATS STRIP
+       ============================================= -->
+  <div class="stats-strip">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">2,400+</span>
+        <div class="stat-label">Students Enrolled</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">180+</span>
+        <div class="stat-label">Expert Faculty</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <div class="stat-label">Board Pass Rate</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">25+</span>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       ABOUT SECTION
+       ============================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2 class="section-title">More Than a School —<br>A Community</h2>
+
+      <div class="about-layout">
+        <div class="about-text">
+          <p>
+            Founded in 1999, Sunrise Academy has grown from a small neighbourhood school into one of Punjab's most respected educational institutions. We are affiliated with the Central Board of Secondary Education (CBSE) and hold the highest esteem among parents, alumni, and education boards alike.
+          </p>
+          <p>
+            Our campus spans 12 acres, housing state-of-the-art science and computer labs, a fully stocked library, two sports fields, a 500-seat auditorium, and dedicated art and music studios. We provide an environment where curiosity thrives and potential is never capped.
+          </p>
+          <p>
+            Beyond academics, we champion social responsibility. Our students regularly participate in community service, environmental drives, and inter-school competitions — emerging as confident, empathetic leaders.
+          </p>
+
+          <div class="about-highlight">
+            <div class="about-highlight-icon">🏅</div>
+            <div class="about-highlight-text">
+              <strong>Ranked #1 School in Chandigarh</strong> for three consecutive years by the National School Excellence Awards (2022, 2023, 2024).
+            </div>
+          </div>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon navy">🧠</div>
+            <div>
+              <div class="pillar-title">Academic Rigour</div>
+              <div class="pillar-desc">A challenging curriculum balanced with conceptual depth and critical thinking — preparing students for top universities worldwide.</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon amber">🎨</div>
+            <div>
+              <div class="pillar-title">Creative Expression</div>
+              <div class="pillar-desc">From visual arts to music and drama, every student finds their creative voice within our vibrant co-curricular ecosystem.</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon sky">⚽</div>
+            <div>
+              <div class="pillar-title">Sports & Wellness</div>
+              <div class="pillar-desc">We invest heavily in physical education — offering cricket, football, basketball, badminton, swimming, and yoga programmes.</div>
+            </div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon rose">🌍</div>
+            <div>
+              <div class="pillar-title">Global Citizenship</div>
+              <div class="pillar-desc">Exchange programmes, MUN conferences, and international partnerships broaden horizons beyond the classroom.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       COURSES SECTION
+       ============================================= -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-eyebrow">What We Teach</div>
+      <h2 class="section-title">Our Subjects & Programmes</h2>
+      <p class="section-lead">
+        A rich and balanced curriculum covering foundational sciences, humanities, languages, and technology — with specialised streams from Grade 9 onwards.
+      </p>
+
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-top navy-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">🔢</span>
+            <div class="course-name">Mathematics</div>
+            <p class="course-desc">From arithmetic to calculus and statistics — our maths curriculum builds analytical reasoning and problem-solving skills at every level.</p>
+            <span class="course-tag">All Grades</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top amber-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">🔬</span>
+            <div class="course-name">Science</div>
+            <p class="course-desc">Physics, Chemistry, and Biology delivered through hands-on experiments, lab sessions, and real-world applications in our modern labs.</p>
+            <span class="course-tag">Grades 6–12</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top teal-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">💻</span>
+            <div class="course-name">Computer Science</div>
+            <p class="course-desc">Python, web development, data structures, and AI fundamentals — equipping students with 21st-century digital skills for tomorrow's world.</p>
+            <span class="course-tag">Grades 8–12</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top rose-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">📖</span>
+            <div class="course-name">English & Literature</div>
+            <p class="course-desc">Communication, comprehension, creative writing, and literary analysis — developing confident and articulate communicators from a young age.</p>
+            <span class="course-tag">All Grades</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top purple-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">🌐</span>
+            <div class="course-name">Social Studies</div>
+            <p class="course-desc">History, Geography, Civics, and Economics — helping students understand the world, its people, systems, and their responsibilities as citizens.</p>
+            <span class="course-tag">Grades 1–10</span>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top green-grad"></div>
+          <div class="course-body">
+            <span class="course-emoji">🎨</span>
+            <div class="course-name">Arts & Performing Arts</div>
+            <p class="course-desc">Visual arts, music, dance, and theatre — nurturing creativity and self-expression in a structured, joyful, and supportive environment.</p>
+            <span class="course-tag">All Grades</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FACULTY SECTION
+       ============================================= -->
+  <section id="faculty">
+    <div class="container">
+      <div class="section-eyebrow">Meet the Team</div>
+      <h2 class="section-title">Our Expert Faculty</h2>
+      <p class="section-lead">
+        Over 180 passionate, highly qualified educators — many with post-graduate degrees and decades of teaching experience — dedicated to every student's growth.
+      </p>
+
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background: linear-gradient(135deg,#1e3a5f,#4a90d9);">👩‍🏫</div>
+          <div class="faculty-name">Dr. Priya Sharma</div>
+          <div class="faculty-subject">Head of Science</div>
+          <p class="faculty-bio">Ph.D. in Chemistry from IIT Delhi. 18 years of teaching experience. Mentor of 12 national Olympiad winners and passionate about inquiry-based learning.</p>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background: linear-gradient(135deg,#d4891a,#f5a623);">👨‍💻</div>
+          <div class="faculty-name">Mr. Arjun Mehta</div>
+          <div class="faculty-subject">Head of Computer Science</div>
+          <p class="faculty-bio">M.Tech from BITS Pilani. Former software engineer at Infosys. Brings real-world industry experience into every classroom session.</p>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background: linear-gradient(135deg,#6040a0,#9070cc);">👩‍🎨</div>
+          <div class="faculty-name">Ms. Kavya Reddy</div>
+          <div class="faculty-subject">Head of Arts & Music</div>
+          <p class="faculty-bio">Trained classical vocalist and visual artist. Alumna of the National School of Drama. Her students have won state-level fine arts competitions for six years running.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CONTACT SECTION
+       ============================================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h2 class="section-title">We'd Love to Hear From You</h2>
+
+      <div class="contact-wrap">
+        <!-- Left: info -->
+        <div>
+          <h3 class="contact-info-title">Contact & Location</h3>
+          <p class="contact-info-lead">
+            Have questions about admissions, curriculum, or campus life? Our admissions team is available Monday to Saturday and will respond within one business day.
+          </p>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-val">Sunrise Academy, Sector 21-C,<br>Chandigarh – 160021, Punjab, India</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-val">+91 98765 43210</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-val">admissions@sunriseacademy.edu.in</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕗</div>
+            <div>
+              <div class="contact-detail-label">Office Hours</div>
+              <div class="contact-detail-val">Mon – Sat: 8:00 AM – 4:00 PM</div>
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-placeholder-text">📍 Sector 21-C, Chandigarh<br><span style="font-size:0.78rem; opacity:0.7;">View on Google Maps →</span></div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="contact-form-box">
+          <h3>Send Us a Message</h3>
+          <p class="form-sub">Fill in the form and our admissions team will get back to you shortly.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="fname">First Name *</label>
+                <input type="text" id="fname" name="fname" placeholder="e.g. Anjali">
+                <div class="form-error" id="fnameError"></div>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name *</label>
+                <input type="text" id="lname" name="lname" placeholder="e.g. Sharma">
+                <div class="form-error" id="lnameError"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+              <div class="form-error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+            </div>
+
+            <div class="form-group">
+              <label for="enquiry">Enquiry Type *</label>
+              <select id="enquiry" name="enquiry">
+                <option value="">— Select an option —</option>
+                <option>Admission Enquiry</option>
+                <option>Fee Structure</option>
+                <option>Transport & Bus Routes</option>
+                <option>Scholarships</option>
+                <option>General Question</option>
+              </select>
+              <div class="form-error" id="enquiryError"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message *</label>
+              <textarea id="message" name="message" placeholder="Tell us how we can help you…"></textarea>
+              <div class="form-error" id="messageError"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">Send Message →</button>
+          </form>
+
+          <div class="success-msg" id="successMsg">
+            <div class="s-icon">🎉</div>
+            <h4>Message Received!</h4>
+            <p>Thank you for reaching out. Our admissions team will contact you within one business day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand-name">🎓 Sunrise Academy</span>
+          <p>Empowering young minds since 1999. Affiliated to CBSE, committed to excellence in education, sports, and character building.</p>
+          <div class="footer-socials">
+            <span class="social-btn" title="Facebook">📘</span>
+            <span class="social-btn" title="Instagram">📸</span>
+            <span class="social-btn" title="YouTube">▶️</span>
+            <span class="social-btn" title="Twitter">🐦</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#faculty">Faculty</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="#">Primary School</a></li>
+            <li><a href="#">Middle School</a></li>
+            <li><a href="#">Senior Secondary</a></li>
+            <li><a href="#">Exam Results</a></li>
+            <li><a href="#">Scholarships</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Campus Life</h4>
+          <ul>
+            <li><a href="#">Sports & Games</a></li>
+            <li><a href="#">Arts & Music</a></li>
+            <li><a href="#">Library</a></li>
+            <li><a href="#">School Events</a></li>
+            <li><a href="#">Alumni Network</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2025 Sunrise Academy, Chandigarh. All rights reserved.</span>
+        <span>Designed with ❤️ for <a href="#">education</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTopBtn" title="Back to top">↑</button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">✅ Form submitted successfully!</div>
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script>
+    /* ── Mobile Nav Toggle ── */
+    const menuBtn   = document.getElementById('menuBtn');
+    const navLinks  = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu when a link is clicked
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    /* ── Active nav highlight on scroll ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(link => {
+            link.style.color = '';
+            link.style.background = '';
+          });
+          const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          if (activeLink && !activeLink.classList.contains('nav-cta')) {
+            activeLink.style.color = '#ffffff';
+            activeLink.style.background = 'rgba(255,255,255,0.12)';
+          }
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(sec => observer.observe(sec));
+
+    /* ── Scroll-to-top button ── */
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 320) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    /* ── Toast helper ── */
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    /* ── Contact Form Validation & Submission ── */
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fname    = document.getElementById('fname').value.trim();
+      const lname    = document.getElementById('lname').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const enquiry  = document.getElementById('enquiry').value;
+      const message  = document.getElementById('message').value.trim();
+
+      // Clear previous errors
+      ['fname','lname','email','enquiry','message'].forEach(id => {
+        document.getElementById(id + 'Error').innerText = '';
+        document.getElementById(id).style.borderColor = '';
+      });
+
+      let valid = true;
+
+      function setError(fieldId, msg) {
+        document.getElementById(fieldId + 'Error').innerText = '⚠ ' + msg;
+        document.getElementById(fieldId).style.borderColor = '#c0504a';
+        valid = false;
+      }
+
+      if (!fname)    setError('fname',   'Please enter your first name.');
+      if (!lname)    setError('lname',   'Please enter your last name.');
+      if (!email)    setError('email',   'Please enter your email address.');
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+                     setError('email',   'Please enter a valid email address.');
+      if (!enquiry)  setError('enquiry', 'Please select an enquiry type.');
+      if (!message)  setError('message', 'Please enter your message.');
+
+      if (valid) {
+        // Hide form, show success
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+        showToast('✅ Message sent! We\'ll be in touch soon.');
+      }
+    });
+
+    /* ── Reset field border on input ── */
+    ['fname','lname','email','enquiry','message'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          el.style.borderColor = '';
+          document.getElementById(id + 'Error').innerText = '';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
